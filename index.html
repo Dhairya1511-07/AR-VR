@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Young Innovators STEM Lab</title>
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+</head>
+
+<body>
+  <a-scene>
+<a-assets>
+     <a-asset-item id="YO" src="./Terrific Hillar.glb"></a-asset-item>
+   </a-assets>
+    <a-sky color="white"></a-sky>
+   
+   <a-entity id="model" gltf-model="#YO" position="0 0 -3" rotation="0 45 0" scale="50 50 50"></a-entity>
+
+
+
+    
+    <a-image src="https://raw.githubusercontent.com/alluringxstalwart/SourceYISL/main/Landscape.png" position="0 5 -10"
+      width="25" height="7.5"></a-image>
+    
+    <a-text value="Young Innovators STEM Lab" position="0 9.5 -10" align="center" color="white" font="mozillavr"
+      width="10" height="5" anchor="center">
+    </a-text>
+
+
+  </a-scene>
+  <script>
+    document.querySelector('#model').addEventListener('model-loaded', function (e) {
+      const obj = e.detail && e.detail.model ? e.detail.model : this.getObject3D('mesh');
+      const tintGreen = (root) => {
+        root.traverse(function (node) {
+          if (node.isMesh) {
+            if (Array.isArray(node.material)) {
+              node.material.forEach(m => { if (m && m.color) { m.color.set('#00ff00'); m.needsUpdate = true; } });
+            } else if (node.material && node.material.color) {
+              node.material.color.set('#00ff00');
+              node.material.needsUpdate = true;
+            }
+          }
+        });
+      };
+      if (obj) tintGreen(obj);
+    });
+  </script>
+</body>
+
+</html>
